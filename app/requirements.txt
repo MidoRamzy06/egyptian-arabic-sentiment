@@ -1,0 +1,9 @@
+# Production API dependencies: ONNX Runtime backend only (no torch / transformers -> small image, low RAM).
+# The optional torch backend (BACKEND=torch) additionally needs: torch, transformers.
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5
+huggingface_hub==2.7.0

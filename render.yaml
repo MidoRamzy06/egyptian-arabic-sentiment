@@ -1,0 +1,13 @@
+# Render Blueprint: one free Docker web service, redeployed on every push to main.
+services:
+  - type: web
+    name: egyptian-arabic-sentiment
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: LOW_CONFIDENCE_THRESHOLD
+        value: "0.5"

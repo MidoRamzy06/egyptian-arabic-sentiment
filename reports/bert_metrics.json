@@ -1,0 +1,333 @@
+{
+  "chosen_variant": "CAMeLBERT-Mix",
+  "checkpoint": "CAMeL-Lab/bert-base-arabic-camelbert-mix",
+  "seed": 42,
+  "config": {
+    "lr": 3e-05,
+    "epochs": 5,
+    "batch_size": 32,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "max_len": 64
+  },
+  "runs": [
+    {
+      "variant": "CAMeLBERT-DA",
+      "seed": 13,
+      "best_epoch": 3,
+      "val_macro_f1": 0.5374504401268243,
+      "test_macro_f1": 0.5222702049138646,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.2106881761065877,
+          "val_macro_f1": 0.49281827181773286
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8685786601044803,
+          "val_macro_f1": 0.5097352509206413
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.520382138864585,
+          "val_macro_f1": 0.5374504401268243
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.27707980044169966,
+          "val_macro_f1": 0.5228331611547734
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.15562167838750054,
+          "val_macro_f1": 0.5202926287305825
+        }
+      ]
+    },
+    {
+      "variant": "CAMeLBERT-DA",
+      "seed": 42,
+      "best_epoch": 2,
+      "val_macro_f1": 0.5347978201287004,
+      "test_macro_f1": 0.5361370644235743,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.2011989976875936,
+          "val_macro_f1": 0.45459469569742905
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8771794667159674,
+          "val_macro_f1": 0.5347978201287004
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5284569875953872,
+          "val_macro_f1": 0.5335905674342537
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.26142735141445167,
+          "val_macro_f1": 0.5287921919712524
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.14069129777949552,
+          "val_macro_f1": 0.5277333678956272
+        }
+      ]
+    },
+    {
+      "variant": "CAMeLBERT-DA",
+      "seed": 2024,
+      "best_epoch": 3,
+      "val_macro_f1": 0.552054504276091,
+      "test_macro_f1": 0.5386774471652217,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.2232489561227553,
+          "val_macro_f1": 0.5172560000349891
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8549131797277194,
+          "val_macro_f1": 0.525104180461436
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5203199379440544,
+          "val_macro_f1": 0.552054504276091
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.27202831724792476,
+          "val_macro_f1": 0.5315940915995784
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.14736993768517526,
+          "val_macro_f1": 0.5402489638709755
+        }
+      ]
+    },
+    {
+      "variant": "CAMeLBERT-Mix",
+      "seed": 13,
+      "best_epoch": 5,
+      "val_macro_f1": 0.5422521473836092,
+      "test_macro_f1": 0.5457939966259564,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.204854136807771,
+          "val_macro_f1": 0.46445990787656133
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8497808576127142,
+          "val_macro_f1": 0.5276910548336562
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5135332946580947,
+          "val_macro_f1": 0.5374154043488825
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.30951967221688326,
+          "val_macro_f1": 0.5283160474935532
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.18482117397359396,
+          "val_macro_f1": 0.5422521473836092
+        }
+      ]
+    },
+    {
+      "variant": "CAMeLBERT-Mix",
+      "seed": 42,
+      "best_epoch": 2,
+      "val_macro_f1": 0.5571936882401212,
+      "test_macro_f1": 0.5379514954063693,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.1615371348282606,
+          "val_macro_f1": 0.45930528836542206
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8294290487559931,
+          "val_macro_f1": 0.5571936882401212
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5223372693019687,
+          "val_macro_f1": 0.5522816462409623
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3114545744062166,
+          "val_macro_f1": 0.544423652597054
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.1928768910297418,
+          "val_macro_f1": 0.5379988187026961
+        }
+      ]
+    },
+    {
+      "variant": "CAMeLBERT-Mix",
+      "seed": 2024,
+      "best_epoch": 2,
+      "val_macro_f1": 0.5469493785254023,
+      "test_macro_f1": 0.5412076864931159,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 1.1961904954608131,
+          "val_macro_f1": 0.4655273152815034
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.8346328199038967,
+          "val_macro_f1": 0.5469493785254023
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.5428054491957168,
+          "val_macro_f1": 0.543244282457458
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.3303598351223739,
+          "val_macro_f1": 0.5439030888602381
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.20780325951810993,
+          "val_macro_f1": 0.5364131113455544
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "accuracy": 0.6875312969454181,
+    "macro_f1": 0.5571936882401212,
+    "per_class": {
+      "POS": {
+        "precision": 0.42924528301886794,
+        "recall": 0.5723270440251572,
+        "f1": 0.49056603773584906,
+        "support": 159
+      },
+      "NEG": {
+        "precision": 0.5311778290993071,
+        "recall": 0.6845238095238095,
+        "f1": 0.5981794538361509,
+        "support": 336
+      },
+      "NEUTRAL": {
+        "precision": 0.2804878048780488,
+        "recall": 0.41566265060240964,
+        "f1": 0.33495145631067963,
+        "support": 166
+      },
+      "OBJ": {
+        "precision": 0.8887884267631103,
+        "recall": 0.7357784431137725,
+        "f1": 0.8050778050778051,
+        "support": 1336
+      }
+    },
+    "macro_f1_ci95": [
+      0.5294297626520695,
+      0.5846427792449711
+    ]
+  },
+  "test": {
+    "accuracy": 0.656328164082041,
+    "macro_f1": 0.5379514954063693,
+    "per_class": {
+      "POS": {
+        "precision": 0.41810344827586204,
+        "recall": 0.610062893081761,
+        "f1": 0.4961636828644501,
+        "support": 159
+      },
+      "NEG": {
+        "precision": 0.4758771929824561,
+        "recall": 0.6458333333333334,
+        "f1": 0.547979797979798,
+        "support": 336
+      },
+      "NEUTRAL": {
+        "precision": 0.2793522267206478,
+        "recall": 0.41566265060240964,
+        "f1": 0.3341404358353511,
+        "support": 166
+      },
+      "OBJ": {
+        "precision": 0.8731203007518797,
+        "recall": 0.6943198804185351,
+        "f1": 0.7735220649458784,
+        "support": 1338
+      }
+    },
+    "macro_f1_ci95": [
+      0.5114333271182095,
+      0.5641533629651279
+    ]
+  },
+  "baseline_test": {
+    "accuracy": 0.5947973986993497,
+    "macro_f1": 0.4425502167688282,
+    "per_class": {
+      "POS": {
+        "precision": 0.3125,
+        "recall": 0.4716981132075472,
+        "f1": 0.37593984962406013,
+        "support": 159
+      },
+      "NEG": {
+        "precision": 0.37727272727272726,
+        "recall": 0.49404761904761907,
+        "f1": 0.42783505154639173,
+        "support": 336
+      },
+      "NEUTRAL": {
+        "precision": 0.1888412017167382,
+        "recall": 0.26506024096385544,
+        "f1": 0.22055137844611528,
+        "support": 166
+      },
+      "OBJ": {
+        "precision": 0.8324125230202578,
+        "recall": 0.6756352765321375,
+        "f1": 0.7458745874587459,
+        "support": 1338
+      }
+    },
+    "macro_f1_ci95": [
+      0.4161745327803059,
+      0.4675091213055607
+    ]
+  },
+  "paired_bootstrap_bert_minus_baseline": {
+    "diff": 0.09540127863754111,
+    "ci95": [
+      0.0647347442159828,
+      0.1264565019406022
+    ],
+    "share_resamples_a_not_better": 0.0
+  },
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  }
+}

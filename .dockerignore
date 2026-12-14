@@ -1,0 +1,9 @@
+.venv/
+.git/
+data/
+models/
+reports/
+notebooks/
+tests/
+astd_results*
+**/__pycache__/

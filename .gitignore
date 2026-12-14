@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+data/raw/
+data/processed/
+models/
+astd_results/
+astd_results.zip
+.ipynb_checkpoints/
+*.pyc
+# full predictions contain ASTD tweet text (GPL-2.0 dataset, not redistributed here)
+reports/predictions/
+build/

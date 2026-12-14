@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyptian Arabic Sentiment</title>
+<style>
+  :root {
+    --surface: #ffffff; --panel: #f6f7f9; --ink: #1f1f1f; --muted: #5c5c5c; --line: #e3e5e8;
+    --accent: #2370cd; --bar: #2370cd; --bar-rest: #b6d5f8; --warn-bg: #fff4e0; --warn-ink: #7a4b00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #161718; --panel: #1f2123; --ink: #ececec; --muted: #a3a3a3; --line: #33363a;
+      --accent: #6aabf1; --bar: #519ced; --bar-rest: #1757ac; --warn-bg: #3a2c12; --warn-ink: #f3c77a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .links a { color: var(--accent); text-decoration: none; margin-right: 16px; font-size: .9rem; }
+  .links a:hover { text-decoration: underline; }
+  textarea { width: 100%; min-height: 110px; padding: 12px 14px; font-size: 1.15rem; line-height: 1.6;
+             font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif;
+             color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; direction: rtl; }
+  .examples button { font: inherit; font-size: .9rem; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+                     border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .examples button:hover { border-color: var(--accent); }
+  .row { display: flex; align-items: center; gap: 12px; }
+  #go { font: inherit; font-weight: 600; padding: 10px 22px; border: 0; border-radius: 8px; cursor: pointer;
+        background: var(--accent); color: #fff; }
+  #go:disabled { opacity: .6; cursor: wait; }
+  .hint { color: var(--muted); font-size: .85rem; }
+  #result { margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; display: none; }
+  .verdict { font-size: 1.4rem; font-weight: 650; margin: 0; }
+  .verdict small { font-size: .95rem; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  .warn { display: none; margin: 12px 0 0; padding: 8px 12px; border-radius: 6px; background: var(--warn-bg);
+          color: var(--warn-ink); font-size: .9rem; }
+  .bars { margin-top: 18px; display: grid; grid-template-columns: 150px 1fr 52px; gap: 8px 12px; align-items: center; }
+  .bars .name { font-size: .9rem; }
+  .bars .name span { color: var(--muted); font-size: .8rem; }
+  .track { height: 14px; }
+  .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--bar-rest); min-width: 2px; transition: width .3s; }
+  .fill.top { background: var(--bar); }
+  .pct { text-align: right; font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .meta { margin-top: 16px; color: var(--muted); font-size: .8rem; }
+  .meta bdi { color: var(--ink); }
+  .error { color: #c0392b; margin-top: 16px; display: none; }
+  section.about { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  section.about h2 { font-size: 1rem; color: var(--ink); margin: 0 0 8px; }
+  section.about dl { display: grid; grid-template-columns: 170px 1fr; gap: 4px 12px; margin: 0; }
+  section.about dt { color: var(--ink); }
+  section.about dd { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Egyptian Arabic Sentiment</h1>
+  <p class="sub">Classifies an Arabic tweet as <b>positive</b>, <b>negative</b>, <b>mixed</b> or <b>objective</b>.
+    CAMeLBERT fine-tuned on the ASTD Egyptian tweet dataset.</p>
+  <p class="links">
+    <a href="/docs">API docs</a>
+    <a href="https://github.com/MidoRamzy06/egyptian-arabic-sentiment" target="_blank" rel="noopener">Source on GitHub</a>
+    <a id="model-link" href="#" target="_blank" rel="noopener">Model card</a>
+  </p>
+
+  <label for="text" class="hint">Tweet text (Arabic)</label>
+  <textarea id="text" dir="auto" maxlength="1000" placeholder="اكتب تغريدة هنا..."></textarea>
+  <div class="examples" aria-label="Example tweets">
+    <button type="button">ألف مبروك لمنتخب مصر على الفوز، رجالة بجد وفرحتونا كلنا</button>
+    <button type="button">حرام اللي بيحصل ده، كذب وتضليل في الإعلام كل يوم</button>
+    <button type="button">الماتش كان حلو بس التحكيم ظالم جدا</button>
+    <button type="button">انطلاق المرحلة الثانية من الانتخابات البرلمانية غدا في 14 محافظة</button>
+  </div>
+  <div class="row">
+    <button id="go" type="button">Analyze</button>
+    <span class="hint">Ctrl + Enter</span>
+  </div>
+
+  <div id="result" aria-live="polite">
+    <p class="verdict" id="verdict"></p>
+    <p class="warn" id="warn">Low confidence: the model is unsure about this one, so treat the answer with caution.</p>
+    <div class="bars" id="bars"></div>
+    <p class="meta">Model input after cleaning: <bdi id="cleaned" dir="auto"></bdi><br><span id="latency"></span></p>
+  </div>
+  <p class="error" id="error"></p>
+
+  <section class="about">
+    <h2>About the model</h2>
+    <dl id="about">
+      <dt>Training data</dt><dd>ASTD: ~10K Egyptian tweets from 2013, mostly politics and news. The model is
+        strongest on that kind of text; product or restaurant reviews are out of its domain.</dd>
+      <dt>Weak spot</dt><dd>"Mixed" tweets (good <i>and</i> bad) are the hardest class; they are often read as negative.</dd>
+      <dt>Labels</dt><dd><b>mixed</b> = both positive and negative opinion; <b>objective</b> = no opinion (news, facts)</dd>
+    </dl>
+  </section>
+</main>
+<script>
+  const NAMES = { POS: "positive", NEG: "negative", NEUTRAL: "mixed", OBJ: "objective" };
+  const $ = (id) => document.getElementById(id);
+  const pct = (p) => (100 * p).toFixed(1) + "%";
+
+  async function analyze() {
+    const text = $("text").value.trim();
+    if (!text) { $("text").focus(); return; }
+    $("go").disabled = true; $("error").style.display = "none";
+    try {
+      const r = await fetch("/predict", { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ text }) });
+      const data = await r.json();
+      if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Invalid input.");
+      render(data);
+    } catch (e) {
+      $("result").style.display = "none";
+      $("error").textContent = "Error: " + e.message; $("error").style.display = "block";
+    } finally { $("go").disabled = false; }
+  }
+
+  function render(d) {
+    $("verdict").textContent = d.label_name.charAt(0).toUpperCase() + d.label_name.slice(1);
+    const small = document.createElement("small"); small.textContent = pct(d.confidence) + " confident";
+    $("verdict").appendChild(small);
+    $("warn").style.display = d.low_confidence ? "block" : "none";
+    const bars = $("bars"); bars.replaceChildren();
+    const entries = Object.entries(d.probabilities).sort((a, b) => b[1] - a[1]);
+    for (const [label, p] of entries) {
+      const name = document.createElement("div"); name.className = "name";
+      name.textContent = NAMES[label] || label;
+      const code = document.createElement("span"); code.textContent = " " + label; name.appendChild(code);
+      const track = document.createElement("div"); track.className = "track";
+      const fill = document.createElement("div"); fill.className = "fill" + (label === d.label ? " top" : "");
+      fill.style.width = Math.max(0.5, 100 * p) + "%"; track.appendChild(fill);
+      const v = document.createElement("div"); v.className = "pct"; v.textContent = pct(p);
+      bars.append(name, track, v);
+    }
+    $("cleaned").textContent = d.cleaned_text;
+    $("latency").textContent = `Inference ${d.latency_ms} ms on CPU`;
+    $("result").style.display = "block";
+  }
+
+  async function loadInfo() {
+    try {
+      const info = await (await fetch("/health")).json();
+      $("model-link").href = "https://huggingface.co/" + info.model_id;
+      const rows = [["Model", info.model_id], ["Base model", info.base_model],
+                    ["Test macro F1", info.test_macro_f1 != null ? info.test_macro_f1.toFixed(3) : null]];
+      for (const [k, v] of rows.reverse()) {
+        if (v == null) continue;
+        const dt = document.createElement("dt"); dt.textContent = k;
+        const dd = document.createElement("dd"); dd.textContent = v;
+        $("about").prepend(dt, dd);
+      }
+    } catch (e) { /* page still works without it */ }
+  }
+
+  document.querySelectorAll(".examples button").forEach((b) =>
+    b.addEventListener("click", () => { $("text").value = b.textContent; analyze(); }));
+  $("go").addEventListener("click", analyze);
+  $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) analyze(); });
+  loadInfo();
+</script>
+</body>
+</html>
